@@ -1,0 +1,39 @@
+{
+  "name": "final_project",
+  "version": "1.0.0",
+  "description": "Social Media",
+  "homepage": "https://github.com/DearAstoria/OurPlace#readme",
+  "bugs": {
+    "url": "https://github.com/DearAstoria/OurPlace/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DearAstoria/OurPlace.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
+    "pg": "^8.23.1",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "author": "Jaden Jose Antonio Camargo",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "test": "node server.js",
+    "start": "node server.js"
+  },
+    "allowScripts": {
+    "node-gyp-build@4.8.4": true,
+    "bcrypt@6.0.0": true
+  }
+}
