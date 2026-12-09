@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 13px;
+  background-color: var(--bg-color, #e5e5e5);
+  color: var(--text-color, #000000);
+}
+
+.site-header {
+  background-color: var(--header-bg, #003399);
+  color: #ffffff;
+  padding: 12px 20px;
+}
+
+.nav-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.main-nav a,
+.link-button {
+  color: #ffffff;
+  margin-left: 14px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.profile-box,
+.auth-box,
+.hero-banner,
+.member-card {
+  background-color: var(--box-bg, #ffffff);
+  border: 2px solid var(--accent-color, #003399);
+  padding: 15px;
+  margin-bottom: 16px;
+}
+
+.box-header {
+  background-color: var(--accent-color, #003399);
+  color: #ffffff;
+  font-weight: bold;
+  padding: 6px 10px;
+  margin: -15px -15px 12px -15px;
+}
+
+.profile-photo {
+  width: 100%;
+  max-width: 220px;
+  border: 1px solid #999;
+}
+
+.member-grid,
+.top-friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.member-card img,
+.friend-tile img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.stacked-form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.stacked-form input,
+.stacked-form select,
+.stacked-form textarea,
+.comment-form textarea {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: var(--accent-color, #003399);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #666666;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background-color: #b30000;
+  color: #ffffff;
+}
+
+.wall-post {
+  display: flex;
+  gap: 15px;
+  border-top: 1px solid #cccccc;
+  padding: 12px 0;
+}
+
+.post-author img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  display: block;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.error-list {
+  color: #b30000;
+  font-weight: bold;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+}

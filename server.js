@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
+import pool from './src/models/config/db.js';
 
 
 /**
