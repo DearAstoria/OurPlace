@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="hero-banner">
+  <h1>Welcome to OurSpace</h1>
+  <p>Customize your profile, pick your profile song, rank your Top-8 friends, and comment in the chat.</p>
+  <% if (!currentUser) { %>
+    <div class="hero-actions">
+      <a href="/forms/register" class="btn-primary">Create an Account</a>
+      <a href="/forms/login" class="btn-secondary">Login</a>
+    </div>
+  <% } %>
+</section>
+
+<section class="member-directory">
+  <h2>Cool New People</h2>
+  <div class="member-grid">
+    <% members.forEach((member) => { %>
+      <div class="member-card">
+        <a href="/profiles/<%= member.username %>">
+          <img src="<%= member.photo_url %>" alt="<%= member.display_name %>">
+          <strong><%= member.display_name %></strong>
+        </a>
+        <p class="headline"><%= member.headline %></p>
+        <% if (member.is_verified_artist) { %>
+          <span class="badge-artist">Verified Artist</span>
+        <% } %>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

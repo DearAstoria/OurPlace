@@ -43,7 +43,7 @@ export const findUserById = async (userId) => {
 export const getAllActiveUsers = async () => {
 const query = `
     SELECT usr.user_id, usr.username, usr.role, usr.is_verified_artist,
-           prof.display_name, prof.headline, prof.avatar_url
+           prof.display_name, prof.headline, prof.photo_url
     FROM users usr
     JOIN profiles prof ON usr.user_id = prof.user_id
     WHERE usr.is_banned = FALSE

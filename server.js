@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { addLocalVariables } from './src/middleware/global.js';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pool from './src/models/config/db.js';
@@ -24,9 +25,39 @@ app.set('views', path.join(__dirname, 'src/views'));
 /**
  *  Global Middleware
  */
+// Initiating session store with PostgreSQL
 const pgSession = connectPgSimple(session);
 
+// Configuring session middleware
+app.use(session({
+    store: new pgSession({
+        conObject: {
+            connectionString: process.env.DATABASE_URL,
+            // Configure SSL for session store connection (required by BYU-I databases)
+            ssl: {
+                // ca: undefined,
+                rejectUnauthorized: true,
+                checkServerIdentity: () => { return undefined; }
+            }
+        },
+        // pool: req.local.db.pool,
+        tableName: 'session',
+        createTableIfMissing: true
+    }),
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: NODE_ENV.includes('dev') !== true,
+        httpOnly: true,
+        maxAge: 24 * 60 * 60 * 1000
+    }
+}));
 
+// Global middleware (sets res.locals variables)
+app.use(addLocalVariables); // Static Data
+// Flash message middleware (must come after session and global middleware)
+app.use(flash);
 // Allow Express to receive and process POST data
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());

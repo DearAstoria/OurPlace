@@ -1,0 +1,102 @@
+<%- include('../partials/header') %>
+
+<div class="profile-layout">
+  <aside class="profile-sidebar">
+    <div class="profile-box">
+      <h1><%= profile.display_name %></h1>
+      <% if (profile.is_verified_artist) { %>
+        <span class="badge-artist">Official Artist</span>
+      <% } %>
+      <img src="<%= profile.photo_url %>" alt="<%= profile.display_name %>" class="profile-photo">
+      <p class="profile-headline">"<%= profile.headline %>"</p>
+      <p><strong>Mood:</strong> <%= profile.mood %></p>
+      <p><strong>Theme:</strong> <%= profile.theme_name || 'Classic 2005 Blue' %></p>
+    </div>
+
+    <div class="profile-box">
+      <h3>Profile Song</h3>
+      <% if (profile.track_title) { %>
+        <p><strong><%= profile.track_title %></strong> — <%= profile.track_artist %></p>
+        <audio controls src="<%= profile.audio_url %>">
+          Your browser does not support the audio element.
+        </audio>
+      <% } else { %>
+        <p>No song selected.</p>
+      <% } %>
+    </div>
+  </aside>
+
+  <section class="profile-main">
+    <div class="profile-box">
+      <div class="box-header">About <%= profile.display_name %></div>
+      <p><%= profile.bio %></p>
+    </div>
+
+    <div class="profile-box">
+      <div class="box-header"><%= profile.display_name %>'s Top 8 Friends</div>
+      <% if (topFriends.length === 0) { %>
+        <p>No top friends added yet.</p>
+      <% } else { %>
+        <div class="top-friends-grid">
+          <% topFriends.forEach((friend) => { %>
+            <div class="friend-tile">
+              <span class="slot-number">#<%= friend.position %></span>
+              <a href="/profiles/<%= friend.username %>">
+                <img src="<%= friend.photo_url %>" alt="<%= friend.display_name %>">
+                <span><%= friend.display_name %></span>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="profile-box">
+      <div class="box-header"><%= profile.display_name %>'s Friends Comments (<%= wallPosts.length %>)</div>
+
+      <% if (currentUser) { %>
+        <form action="/posts/<%= profile.username %>" method="POST" class="comment-form">
+          <textarea name="content" rows="3" placeholder="Leave a comment in <%= profile.display_name %>'s chat..." required></textarea>
+          <button type="submit" class="btn-primary">Post Comment</button>
+        </form>
+      <% } else { %>
+        <p><a href="/forms/login">Log in</a> to leave a comment.</p>
+      <% } %>
+
+      <div class="wall-posts-list">
+        <% wallPosts.forEach((post) => { %>
+          <article class="wall-post">
+            <div class="post-author">
+              <a href="/profiles/<%= post.author_username %>">
+                <img src="<%= post.author_photo %>" alt="<%= post.author_display_name %>">
+                <strong><%= post.author_display_name %></strong>
+              </a>
+              <small><%= new Date(post.created_at).toLocaleString() %></small>
+            </div>
+            <div class="post-body">
+              <p><%= post.content %></p>
+
+              <% if (currentUser && currentUser.userId === post.author_id) { %>
+                <details class="edit-comment-details">
+                  <summary>Edit Comment</summary>
+                  <form action="/posts/<%= post.post_id %>/edit" method="POST">
+                    <textarea name="content" rows="2" required><%= post.content %></textarea>
+                    <button type="submit" class="btn-secondary">Save Changes</button>
+                  </form>
+                </details>
+              <% } %>
+
+              <% if (currentUser && (currentUser.userId === post.author_id || currentUser.userId === profile.user_id || currentUser.role === 'admin' || currentUser.role === 'moderator')) { %>
+                <form action="/posts/<%= post.post_id %>/delete" method="POST" class="inline-form">
+                  <button type="submit" class="btn-danger">Delete</button>
+                </form>
+              <% } %>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>
