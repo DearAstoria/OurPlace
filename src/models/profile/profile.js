@@ -12,7 +12,7 @@ export const createDefaultProfile = async (userId, displayName) => {
 
 export const getProfileByUsername = async (username) => {
   const query = `
-SELECT prof.*,
+    SELECT prof.*,
            usr.username, usr.role, usr.is_banned, usr.is_verified_artist, usr.created_at AS member_since,
            thm.name AS theme_name, thm.css_class, thm.bg_color, thm.text_color, thm.accent_color,
            trk.title AS track_title, trk.artist AS track_artist, trk.audio_url
@@ -42,14 +42,14 @@ const query = `
   return rows[0] || null;
 };
 
-export const updateProfile = async (userId, { displayName, headline, bio, mood, avatarUrl, themeId, trackId }) => {
+export const updateProfile = async (userId, { displayName, headline, bio, mood, photoUrl, themeId, trackId }) => {
   const query = `
     UPDATE profiles
     SET display_name = $1,
         headline = $2,
         bio = $3,
         mood = $4,
-        avatar_url = COALESCE(NULLIF($5, ''), avatar_url),
+        photo_url = COALESCE(NULLIF($5, ''), photo_url),
         theme_id = $6,
         track_id = $7,
         updated_at = CURRENT_TIMESTAMP
@@ -61,7 +61,7 @@ export const updateProfile = async (userId, { displayName, headline, bio, mood, 
     headline,
     bio,
     mood,
-    avatarUrl,
+    photoUrl,
     themeId || null,
     trackId || null,
     userId
@@ -73,7 +73,7 @@ export const updateProfile = async (userId, { displayName, headline, bio, mood, 
 export const getTopFriends = async (userId) => {
   const query = `
     SELECT top_friend.position, usr.user_id, usr.username,
-           prof.display_name, prof.avatar_url
+           prof.display_name, prof.photo_url
     FROM top_friends top_friend
     JOIN users usr ON top_friend.friend_id = usr.user_id
     JOIN profiles prof ON usr.user_id = prof.user_id

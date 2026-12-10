@@ -1,0 +1,12 @@
+<% const allMessages = flash(); %>
+<% Object.keys(allMessages).forEach((messageType) => { %>
+  <% if (allMessages[messageType] && allMessages[messageType].length > 0) { %>
+    <div class="flash-banner flash-<%= messageType %>">
+      <ul>
+        <% allMessages[messageType].forEach((messageText) => { %>
+          <li><%= messageText %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+<% }) %>

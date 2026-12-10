@@ -14,63 +14,66 @@ import {
 const router = express.Router();
 
 const showRegisterForm = (req, res) => {
-  res.render('auth/register', {
+  res.render('forms/register', {
     title: 'Join OurSpace',
-    errors: [],
-    formData: {}
   });
 };
 
-const registerUser = async (req, res, next) => {
-  try {
-    const { username, email, password, displayName } = req.body;
+const registerUser = async (req, res) => {
+    const errors = validationResult(req);
 
-    const existingEmail = await findUserByEmail(email);
-    if (existingEmail) {
-      return res.status(400).render('forms/register', {
-        title: 'Join OurSpace',
-        errors: [{ msg: 'An account with that email already exists.' }],
-        formData: req.body
-      });
-    }
-
-    const existingUsername = await findUserByUsername(username);
-    if (existingUsername) {
-      return res.status(400).render('forms/register', {
-        title: 'Join OurSpace',
-        errors: [{ msg: 'That username is already taken.' }],
-        formData: req.body
-      });
-    }
-
-    const passwordHash = await bcrypt.hash(password, 10);
-    const createdUser = await createUser({
-      username,
-      email,
-      passwordHash,
-      role: 'standard'
-    });
-
-    await createDefaultProfile(createdUser.user_id, displayName);
-
-    req.session.user = {
-      userId: createdUser.user_id,
-      username: createdUser.username,
-      role: createdUser.role
+    // Inside of validation results
+    if (!errors.isEmpty()) {
+        // Store each validation error as a separate flash message
+        errors.array().forEach(error => {
+            req.flash('error', error.msg);
+        });
+        return res.redirect('/register');
     };
 
-    res.redirect(`/profiles/${createdUser.username}`);
-  } catch (error) {
-    next(error);
-  }
+    const { username, email, password, displayName } = req.body;
+    try {
+        // Check if email already exists in database
+        if(await findUserByEmail(email)){
+            req.flash('warning', "An account with that email already exists.");
+            return res.redirect('/register');
+        };
+        
+        if (await findUserByUsername(username)) {
+            req.flash('warning', "That username is already taken.");
+            return res.redirect('/register');
+        }
+
+        const passwordHash = await bcrypt.hash(password, 10);
+        
+        try {
+            const createdUser = await createUser({
+            username,
+            email,
+            passwordHash,
+            role: 'standard'
+            });
+
+            await createDefaultProfile(createdUser.user_id, displayName);
+            
+            console.log('Successfuly saved user to database');
+            req.flash('success', 'Successfuly Registered, you may now login.');
+            res.redirect('/login');
+        } catch (error) {
+            console.log("Error saving user to database: ", error);
+            req.flash('error', 'Error Registering');
+            res.redirect('/register');
+        }
+    } catch (error) {
+        console.log("Error: ", error);
+        res.redirect('/register');
+    }
 };
 
-registerRouter.get('/', requireGuest, showRegisterForm);
-registerRouter.post(
+router.get('/', requireGuest, showRegisterForm);
+router.post(
   '/',
-  requireGuest,
   validateRegistration,
-  handleValidationErrors('auth/register'),
   registerUser
 );
 
