@@ -5,7 +5,7 @@ import { addLocalVariables } from './src/middleware/global.js';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pool from './src/models/config/db.js';
-
+import flash from './src/middleware/flash.js';
 
 /**
  * Server configuration

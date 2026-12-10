@@ -1,6 +1,6 @@
-import { body, validationResult } from 'express-validator';
+import { body} from 'express-validator';
 
-export const validateRegistration = [
+const validateRegistration = [
   body('username')
     .trim()
     .isLength({ min: 3, max: 30 })
@@ -10,6 +10,8 @@ export const validateRegistration = [
   body('email')
     .trim()
     .isEmail()
+    .isLength({ max: 255})
+    .withMessage('Email address is too long')
     .withMessage('Please enter a valid email address.')
     .normalizeEmail(),
   body('password')
@@ -19,10 +21,10 @@ export const validateRegistration = [
     .trim()
     .isLength({ min: 1, max: 80 })
     .withMessage('Display name is required (max 80 characters).')
-    .escape()
-];
+    .escape() // Turns special characters into HTML entities
+];            // to prevent Cross-Site Scripting (XSS) attacks.
 
-export const validateLogin = [
+const validateLogin = [
   body('email')
     .trim()
     .isEmail()
@@ -33,7 +35,7 @@ export const validateLogin = [
     .withMessage('Password is required.')
 ];
 
-export const validateProfileUpdate = [
+const validateProfileUpdate = [
   body('displayName')
     .trim()
     .isLength({ min: 1, max: 80 })
@@ -61,7 +63,7 @@ export const validateProfileUpdate = [
     .withMessage('Photo URL must be a valid http or https link.')
 ];
 
-export const validateWallPost = [
+const validateWallPost = [
   body('content')
     .trim()
     .isLength({ min: 1, max: 1000 })
@@ -69,16 +71,5 @@ export const validateWallPost = [
     .escape()
 ];
 
-export const handleValidationErrors = (viewName) => {
-  return (req, res, next) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).render(viewName, {
-        title: 'Validation Error',
-        errors: errors.array(),
-        formData: req.body
-      });
-    }
-    next();
-  };
-};
+export { validateRegistration, validateLogin,
+         validateProfileUpdate, validateWallPost };
