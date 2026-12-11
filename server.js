@@ -1,11 +1,13 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { addLocalVariables } from './src/middleware/global.js';
+import { seedDatabase, testConnection } from './src/models/sql/runSeed.js';
+import { addLocalVariables } from './src/middleware/globals.js';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pool from './src/models/config/db.js';
 import flash from './src/middleware/flash.js';
+import routes from './src/controllers/routes.js';
 
 /**
  * Server configuration
@@ -132,3 +134,12 @@ if (NODE_ENV.includes('dev')) {
         console.error('Failed to start WebSocket server:', error);
     }
 }
+
+/**
+ * Start Server
+ */
+app.listen(PORT, async () => {
+    await seedDatabase(); // Setting up and seeding the database if it hasn't been yet.
+    await testConnection(); // Testing the database connection on server start.
+    console.log(`Server is running on http://127.0.0.1:${PORT}`);
+});

@@ -3,7 +3,7 @@
 <section class="hero-banner">
   <h1>Welcome to OurSpace</h1>
   <p>Customize your profile, pick your profile song, rank your Top-8 friends, and comment in the chat.</p>
-  <% if (!currentUser) { %>
+  <% if (!isLoggedIn) { %>
     <div class="hero-actions">
       <a href="/forms/register" class="btn-primary">Create an Account</a>
       <a href="/forms/login" class="btn-secondary">Login</a>

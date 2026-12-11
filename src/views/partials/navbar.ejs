@@ -3,7 +3,7 @@
     <a href="/" class="brand-logo">ourspace<span>.com</span></a>
     <nav class="main-nav">
       <a href="/">Home / Browse</a>
-      <% if (currentUser) { %>
+      <% if (isLoggedIn) { %>
         <a href="/profiles/<%= currentUser.username %>">My Profile</a>
         <a href="/profiles/edit">Edit Profile</a>
         <form action="/forms/logout" method="POST" class="inline-form">

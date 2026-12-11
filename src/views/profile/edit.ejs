@@ -1,0 +1,75 @@
+<%- include('../partials/header') %>
+
+<section class="profile-box">
+  <h1>Edit Your Profile</h1>
+
+  <form action="/profiles/edit" method="POST" class="stacked-form">
+    <label for="displayName">Display Name</label>
+    <input type="text" id="displayName" name="displayName" value="<%= profile.display_name %>" required>
+
+    <label for="headline">Headline</label>
+    <input type="text" id="headline" name="headline" value="<%= profile.headline %>">
+
+    <label for="mood">Current Mood</label>
+    <input type="text" id="mood" name="mood" value="<%= profile.mood %>">
+
+    <label for="photoUrl"> Profile Picture URL</label>
+    <input type="url" id="photoUrl" name="photoUrl" value="<%= profile.photo_url %>">
+
+    <label for="themeId">Profile Theme</label>
+    <select id="themeId" name="themeId">
+      <% themes.forEach((theme) => { %>
+        <option value="<%= theme.theme_id %>" <%= profile.theme_id === theme.theme_id ? 'selected' : '' %>>
+          <%= theme.name %> - <%= theme.description %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label for="trackId">Profile Song</label>
+    <select id="trackId" name="trackId">
+      <option value="">-- No Song --</option>
+      <% tracks.forEach((track) => { %>
+        <option value="<%= track.track_id %>" <%= profile.track_id === track.track_id ? 'selected' : '' %>>
+          <%= track.title %> (<%= track.artist %>)
+        </option>
+      <% }) %>
+    </select>
+
+    <label for="bio">About Me</label>
+    <textarea id="bio" name="bio" rows="7"><%= profile.bio %></textarea>
+
+    <button type="submit" class="btn-primary">Save Profile</button>
+  </form>
+</section>
+
+<section class="profile-box">
+  <h2>Manage Top 8 Friends</h2>
+  <form action="/profile/top-friends" method="POST" class="inline-group-form">
+    <label for="position">Slot (1-8):</label>
+    <input type="number" id="position" name="position" min="1" max="8" required>
+
+    <label for="friendUsername">Select Friend:</label>
+    <select id="friendUsername" name="friendUsername" required>
+      <% activeUsers.forEach((member) => { %>
+        <% if (member.user_id !== currentUser.userId) { %>
+          <option value="<%= member.username %>"><%= member.display_name %> (@<%= member.username %>)</option>
+        <% } %>
+      <% }) %>
+    </select>
+
+    <button type="submit" class="btn-secondary">Assign Slot</button>
+  </form>
+
+  <ul>
+    <% topFriends.forEach((friend) => { %>
+      <li>
+        #<%= friend.position %>: <strong><%= friend.display_name %></strong> (@<%= friend.username %>)
+        <form action="/profiles/top-friends/<%= friend.user_id %>/delete" method="POST" class="inline-form">
+          <button type="submit" class="btn-danger">Remove</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+
+<%- include('../partials/footer') %>

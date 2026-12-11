@@ -1,6 +1,6 @@
 import express from 'express';
 import { validationResult } from 'express-validator';
-import db from '../models/config/database.js';
+import db from '../models/config/db.js';
 import {
   getProfileByUsername,
   getProfileByUserId,
@@ -8,9 +8,9 @@ import {
   getTopFriends,
   setTopFriend,
   removeTopFriend
-} from '../models/profile.js';
-import { getWallPostsByProfileOwner } from '../models/post.js';
-import { getAllActiveUsers, findUserByUsername } from '../models/user.js';
+} from '../models/profile/profile.js';
+import { getWallPostsByProfileOwner } from '../models/profile_chat/chat.js';
+import { getAllActiveUsers, findUserByUsername } from '../models/user/user.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validateProfileUpdate } from '../middleware/validation.js';
 
@@ -47,7 +47,7 @@ const showEditProfileForm = async (req, res, next) => {
     const profile = await getProfileByUserId(currentUserId);
     const topFriends = await getTopFriends(currentUserId);
     const activeUsers = await getAllActiveUsers();
-
+    const themes = await getUserTheme(currentUserId);
     const themesResult = await db.query(
       'SELECT theme_id, name, description FROM profile_themes WHERE is_active = TRUE ORDER BY theme_id ASC'
     );

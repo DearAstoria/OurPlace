@@ -28,7 +28,7 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server.js",
+    "dev": "nodemon --env-file=.env server.js",
     "test": "node server.js",
     "start": "node server.js"
   },
