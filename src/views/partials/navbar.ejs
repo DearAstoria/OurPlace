@@ -4,14 +4,14 @@
     <nav class="main-nav">
       <a href="/">Home / Browse</a>
       <% if (isLoggedIn) { %>
-        <a href="/profiles/<%= currentUser.username %>">My Profile</a>
+        <a href="/profiles/<%- user.username %>">My Profile</a>
         <a href="/profiles/edit">Edit Profile</a>
-        <form action="/forms/logout" method="POST" class="inline-form">
-          <button type="submit" class="link-button">Log Out (<%= currentUser.username %>)</button>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="link-button">Log Out (<%= user.username %>)</button>
         </form>
       <% } else { %>
-        <a href="/forms/login">Log In</a>
-        <a href="/forms/register">Sign Up</a>
+        <a href="/login">Log In</a>
+        <a href="/register">Sign Up</a>
       <% } %>
     </nav>
   </div>

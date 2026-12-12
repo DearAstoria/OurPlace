@@ -10,6 +10,7 @@ import {
 const router = express.Router();
 
 const showLoginForm = (req, res) => {
+    console.log('Inside of showLoginForm..');
   res.render('forms/login', {
     title: 'Log In to OurSpace'
   });
@@ -102,9 +103,9 @@ const logoutUser = (req, res) => {
     });
 };
 
-router.get('/login', requireGuest, showLoginForm);
+router.get('/', requireGuest, showLoginForm);
 router.post(
-  '/login',
+  '/',
   validateLogin,
   loginUser
 );

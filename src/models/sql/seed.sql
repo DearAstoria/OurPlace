@@ -60,7 +60,7 @@ CREATE TABLE profiles (
     headline VARCHAR(160) DEFAULT 'Welcome to my Myplace!',
     bio TEXT DEFAULT 'Thanks for visiting my profile!',
     mood VARCHAR(50) DEFAULT 'Nostalgic',
-    photo_url VARCHAR(255) DEFAULT '/images/default-photo.png',
+    photo_url VARCHAR(255) DEFAULT 'images/default.jpg',
     theme_id INTEGER REFERENCES profile_themes(theme_id) ON DELETE SET NULL,
     track_id INTEGER REFERENCES music_tracks(track_id) ON DELETE SET NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP

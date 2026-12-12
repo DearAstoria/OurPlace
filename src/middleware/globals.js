@@ -66,8 +66,12 @@ const addLocalVariables = (req, res, next) => {
     // purely for displaying the appropiate page features, real security measures
     // happens in requireLogin() middleware.
     res.locals.isLoggedIn = false;
+    res.locals.user = null;
+
+    res.locals.user = req.session?.user || null;
     if(req.session && req.session.user) {
         res.locals.isLoggedIn = true;
+        res.locals.user = req.session.user;
     }
 
     // Continue to the next middleware or route handler

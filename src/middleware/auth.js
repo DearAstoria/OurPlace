@@ -24,8 +24,10 @@ const requireLogin = (req, res, next) => {
  // So people that are logged in can't access the login or register pages.
 const requireGuest = (req, res, next) => {
   if (req.session && req.session.user) {
+      console.log("User is logged in, redirecting to profile page.");
     return res.redirect(`/profiles/${req.session.user.username}`);
   }
+  console.log("User is not logged in, allowing access to login page.");
   next();
 };
 

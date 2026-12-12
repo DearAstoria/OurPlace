@@ -1,0 +1,211 @@
+<%- include('../partials/header') %>
+
+<h1><%= user.role === 'admin' ? 'Admin Control Panel' : 'Moderator Dashboard' %></h1>
+
+<section class="member-grid">
+  <div class="profile-box">
+    <strong>Total Members</strong>
+    <h2><%= metrics.total_users %></h2>
+  </div>
+  <div class="profile-box">
+    <strong>Wall Comments</strong>
+    <h2><%= metrics.total_posts %></h2>
+  </div>
+  <div class="profile-box">
+    <strong>Open Requests</strong>
+    <h2><%= metrics.pending_requests %></h2>
+  </div>
+  <div class="profile-box">
+    <strong>Active Themes / Tracks</strong>
+    <h2><%= metrics.active_themes %> / <%= metrics.active_tracks %></h2>
+  </div>
+</section>
+
+<section class="profile-box">
+  <div class="box-header">Multi-Stage Workflow Queue (Staff & Admin)</div>
+
+  <form action="/admin" method="GET" class="inline-form">
+    <label for="statusFilter">Filter by Stage:</label>
+    <select id="statusFilter" name="status">
+      <option value="" <%= statusFilter === '' ? 'selected' : '' %>>All Stages</option>
+      <option value="submitted" <%= statusFilter === 'submitted' ? 'selected' : '' %>>Submitted</option>
+      <option value="under_review" <%= statusFilter === 'under_review' ? 'selected' : '' %>>Under Review</option>
+      <option value="resolved" <%= statusFilter === 'resolved' ? 'selected' : '' %>>Resolved</option>
+      <option value="rejected" <%= statusFilter === 'rejected' ? 'selected' : '' %>>Rejected</option>
+    </select>
+    <button type="submit" class="btn-secondary">Filter</button>
+  </form>
+
+  <% if (workflowRequests.length === 0) { %>
+    <p>No workflow requests match this filter.</p>
+  <% } else { %>
+    <% workflowRequests.forEach((requestItem) => { %>
+      <article class="wall-post" style="flex-direction: column;">
+        <div>
+          <strong>#<%= requestItem.request_id %>: <%= requestItem.subject %></strong>
+          — from <a href="/profiles/<%= requestItem.submitter_username %>">@<%= requestItem.submitter_username %></a>
+          [Type: <%= requestItem.request_type %> | Stage: <strong><%= requestItem.status.toUpperCase() %></strong>]
+        </div>
+        <p><%= requestItem.details %></p>
+
+        <ul>
+          <% (historyByRequest[requestItem.request_id] || []).forEach((historyEntry) => { %>
+            <li>
+              <small><%= new Date(historyEntry.changed_at).toLocaleString() %></small> —
+              <strong><%= historyEntry.new_status %></strong>: <%= historyEntry.staff_note %>
+            </li>
+          <% }) %>
+        </ul>
+
+        <form action="/workflows/<%= requestItem.request_id %>/status" method="POST" class="stacked-form">
+          <label for="newStatus-<%= requestItem.request_id %>">Advance Stage:</label>
+          <select id="newStatus-<%= requestItem.request_id %>" name="newStatus" required>
+            <option value="submitted" <%= requestItem.status === 'submitted' ? 'selected' : '' %>>Submitted</option>
+            <option value="under_review" <%= requestItem.status === 'under_review' ? 'selected' : '' %>>Under Review</option>
+            <option value="resolved" <%= requestItem.status === 'resolved' ? 'selected' : '' %>>Resolved (Approves Artist if Verification)</option>
+            <option value="rejected" <%= requestItem.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+          </select>
+
+          <label for="staffNote-<%= requestItem.request_id %>">Staff Response Note:</label>
+          <input type="text" id="staffNote-<%= requestItem.request_id %>" name="staffNote" placeholder="Explain decision or next steps..." required>
+
+          <button type="submit" class="btn-primary">Update Stage</button>
+        </form>
+      </article>
+    <% }) %>
+  <% } %>
+</section>
+
+<section class="profile-box">
+  <div class="box-header">Wall Comment Moderation Feed (Staff & Admin)</div>
+  <% recentPosts.forEach((postItem) => { %>
+    <article class="wall-post" style="justify-content: space-between;">
+      <div>
+        <strong>@<%= postItem.author_username %></strong> on
+        <a href="/profiles/<%= postItem.profile_owner_username %>">@<%= postItem.profile_owner_username %></a>'s wall:
+        <% if (postItem.is_flagged) { %>
+          <span class="error-list">[FLAGGED]</span>
+        <% } %>
+        <p><%= postItem.content %></p>
+      </div>
+      <div>
+        <form action="/admin/posts/<%= postItem.post_id %>/flag" method="POST" class="inline-form">
+          <input type="hidden" name="isFlagged" value="<%= !postItem.is_flagged %>">
+          <button type="submit" class="btn-secondary"><%= postItem.is_flagged ? 'Unflag' : 'Flag' %></button>
+        </form>
+        <form action="/posts/<%= postItem.post_id %>/delete" method="POST" class="inline-form">
+          <button type="submit" class="btn-danger">Delete</button>
+        </form>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<% if (user.role === 'admin') { %>
+  <section class="profile-box">
+    <div class="box-header">User & Role Management (Admin Only)</div>
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th align="left">Username</th>
+          <th align="left">Email</th>
+          <th align="left">Role</th>
+          <th align="left">Status</th>
+          <th align="left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% allUsers.forEach((memberItem) => { %>
+          <tr>
+            <td><a href="/profiles/<%= memberItem.username %>"><%= memberItem.username %></a></td>
+            <td><%= memberItem.email %></td>
+            <td><%= memberItem.role %></td>
+            <td><%= memberItem.is_banned ? 'Banned' : 'Active' %></td>
+            <td>
+              <% if (memberItem.user_id !== user.userId) { %>
+                <form action="/admin/users/<%= memberItem.user_id %>/role" method="POST" class="inline-form">
+                  <select name="role">
+                    <option value="standard" <%= memberItem.role === 'standard' ? 'selected' : '' %>>Standard</option>
+                    <option value="moderator" <%= memberItem.role === 'moderator' ? 'selected' : '' %>>Moderator</option>
+                    <option value="admin" <%= memberItem.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                  </select>
+                  <button type="submit" class="btn-secondary">Set Role</button>
+                </form>
+                <form action="/admin/users/<%= memberItem.user_id %>/ban" method="POST" class="inline-form">
+                  <input type="hidden" name="isBanned" value="<%= !memberItem.is_banned %>">
+                  <button type="submit" class="btn-danger"><%= memberItem.is_banned ? 'Unban' : 'Ban' %></button>
+                </form>
+              <% } else { %>
+                <em>Current Admin</em>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="profile-box">
+    <div class="box-header">Manage Profile Themes (Admin Only)</div>
+    <form action="/admin/themes" method="POST" class="stacked-form">
+      <label for="themeName">Theme Name</label>
+      <input type="text" id="themeName" name="name" required>
+
+      <label for="cssClass">CSS Class (must match themes.css, e.g., theme-retro)</label>
+      <input type="text" id="cssClass" name="cssClass" required>
+
+      <label for="themeDescription">Description</label>
+      <input type="text" id="themeDescription" name="description">
+
+      <button type="submit" class="btn-primary">Add Theme</button>
+    </form>
+
+    <ul>
+      <% themes.forEach((themeItem) => { %>
+        <li>
+          <strong><%= themeItem.name %></strong> (<code>.<%= themeItem.css_class %></code>) —
+          <%= themeItem.is_active ? 'Active' : 'Hidden' %>
+          <form action="/admin/themes/<%= themeItem.theme_id %>/toggle" method="POST" class="inline-form">
+            <input type="hidden" name="isActive" value="<%= !themeItem.is_active %>">
+            <button type="submit" class="btn-secondary"><%= themeItem.is_active ? 'Disable' : 'Enable' %></button>
+          </form>
+          <form action="/admin/themes/<%= themeItem.theme_id %>/delete" method="POST" class="inline-form">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="profile-box">
+    <div class="box-header">Manage Featured Music Tracks (Admin Only)</div>
+    <form action="/admin/tracks" method="POST" class="stacked-form">
+      <label for="trackTitle">Song Title</label>
+      <input type="text" id="trackTitle" name="title" required>
+
+      <label for="trackArtist">Artist</label>
+      <input type="text" id="trackArtist" name="artist" required>
+
+      <label for="trackGenre">Genre</label>
+      <input type="text" id="trackGenre" name="genre">
+
+      <label for="audioUrl">Audio File Path or URL</label>
+      <input type="text" id="audioUrl" name="audioUrl" placeholder="/audio/song.mp3" required>
+
+      <button type="submit" class="btn-primary">Add Track</button>
+    </form>
+
+    <ul>
+      <% tracks.forEach((trackItem) => { %>
+        <li>
+          <strong><%= trackItem.title %></strong> by <%= trackItem.artist %> (<%= trackItem.audio_url %>)
+          <form action="/admin/tracks/<%= trackItem.track_id %>/delete" method="POST" class="inline-form">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>
