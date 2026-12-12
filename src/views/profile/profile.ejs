@@ -7,7 +7,7 @@
       <% if (profile.is_verified_artist) { %>
         <span class="badge-artist">Official Artist</span>
       <% } %>
-      <img src="<%= profile.photo_url %>" alt="<%= profile.display_name %>" class="profile-photo">
+      <img src="<%= '/'+ profile.photo_url %>" alt="<%= profile.display_name %>" class="profile-photo">
       <p class="profile-headline">"<%= profile.headline %>"</p>
       <p><strong>Mood:</strong> <%= profile.mood %></p>
       <p><strong>Theme:</strong> <%= profile.theme_name || 'Classic 2005 Blue' %></p>
@@ -54,7 +54,7 @@
     <div class="profile-box">
       <div class="box-header"><%= profile.display_name %>'s Friends Comments (<%= wallPosts.length %>)</div>
 
-      <% if (currentUser) { %>
+      <% if (isLoggedIn) { %>
         <form action="/posts/<%= profile.username %>" method="POST" class="comment-form">
           <textarea name="content" rows="3" placeholder="Leave a comment in <%= profile.display_name %>'s chat..." required></textarea>
           <button type="submit" class="btn-primary">Post Comment</button>
@@ -76,7 +76,7 @@
             <div class="post-body">
               <p><%= post.content %></p>
 
-              <% if (currentUser && currentUser.userId === post.author_id) { %>
+              <% if (isLoggedIn && user.userId === post.author_id) { %>
                 <details class="edit-comment-details">
                   <summary>Edit Comment</summary>
                   <form action="/posts/<%= post.post_id %>/edit" method="POST">
@@ -86,7 +86,7 @@
                 </details>
               <% } %>
 
-              <% if (currentUser && (currentUser.userId === post.author_id || currentUser.userId === profile.user_id || currentUser.role === 'admin' || currentUser.role === 'moderator')) { %>
+              <% if (isLoggedIn && (user.userId === post.author_id || user.userId === profile.user_id || user.role === 'admin' || user.role === 'moderator')) { %>
                 <form action="/posts/<%= post.post_id %>/delete" method="POST" class="inline-form">
                   <button type="submit" class="btn-danger">Delete</button>
                 </form>

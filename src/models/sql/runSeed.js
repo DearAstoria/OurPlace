@@ -42,7 +42,7 @@ const seedDatabase = async () => {
     const usersResult = await db.query(
       `INSERT INTO users (username, email, password_hash, role, is_verified_artist)
        VALUES 
-         ('tom_admin', 'admin@ourspace.com', $1, 'admin', TRUE),
+         ('jaden_admin', 'admin@ourspace.com', $1, 'admin', TRUE),
          ('sarah_mod', 'mod@ourspace.com', $1, 'moderator', FALSE),
          ('alex_user', 'alex@ourspace.com', $1, 'standard', FALSE)
        RETURNING user_id, username`,
@@ -53,15 +53,15 @@ const seedDatabase = async () => {
 
     // Create default profiles for each seeded user
     await db.query(
-      `INSERT INTO profiles (user_id, display_name, headline, bio, mood, theme_id, track_id)
+      `INSERT INTO profiles (user_id, display_name, headline, bio, mood, photo_url, theme_id, track_id)
        VALUES
-         ($1, 'Tom ', 'Thanks for the add!', 'Welcome to the retro social network. Customize your profile and add your Top 8!', 'Excited', 1, 3),
-         ($2, 'Sarah Moderator', 'Keeping the community chill', 'Community moderator & indie music fan.', 'Focused', 2, 1),
-         ($3, 'Alex', 'Living in 2006', 'Just here for the nostalgia and good tunes.', 'Nostalgic', 3, 2)`,
+         ($1, 'Jaden', 'Thanks for the add!', 'Welcome to the retro social network. Customize your profile and add your Top 8!', 'Excited', 'images\\original_20250911_092631.jpg', 1, 3),
+         ($2, 'Sierra Moderator', 'Keeping the community chill', 'Community moderator & indie music fan.', 'Focused', 'images\\default.jpg', 2, 1),
+         ($3, 'Alex', 'Living in 2006', 'Just here for the nostalgia and good tunes.', 'Nostalgic', 'images\\default.jpg', 3, 2)`,
       [admin.user_id, mod.user_id, user.user_id]
     );
 
-    // Add Tom as Alex's #1 Top Friend (classic Myspace)
+    // Add Jaden as Alex's #1 Top Friend
     await db.query(
       `INSERT INTO top_friends (user_id, friend_id, position) VALUES ($1, $2, 1)`,
       [user.user_id, admin.user_id]
@@ -72,7 +72,7 @@ const seedDatabase = async () => {
       `INSERT INTO wall_posts (profile_owner_id, author_id, content)
        VALUES
          ($1, $2, 'Welcome to OurSpace! Thanks for joining the site.'),
-         ($2, $1, 'Glad to be here Tom! Loving the classic blue theme.')`,
+         ($2, $1, 'Glad to be here Jaden! Loving the classic blue theme.')`,
       [user.user_id, admin.user_id]
     );
 

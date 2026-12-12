@@ -16,7 +16,7 @@ export const getWallPostsByProfileOwner = async (profileOwnerId) => {
            post.is_flagged, post.created_at, post.updated_at,
            usr.username AS author_username,
            prof.display_name AS author_display_name,
-           prof.avatar_url AS author_avatar
+           prof.photo_url AS author_avatar
     FROM wall_posts post
     JOIN users usr ON post.author_id = usr.user_id
     JOIN profiles prof ON usr.user_id = prof.user_id

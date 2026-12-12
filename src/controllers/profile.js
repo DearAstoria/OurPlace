@@ -29,8 +29,9 @@ const showProfilePage = async (req, res, next) => {
 
     const topFriends = await getTopFriends(profile.user_id);
     const wallPosts = await getWallPostsByProfileOwner(profile.user_id);
+    console.log('Profile: ', profile);
 
-    res.render('profiles/profile', {
+    res.render('profile/profile', {
       title: `${profile.display_name} (${profile.username})`,
       profile,
       topFriends,
@@ -55,7 +56,7 @@ const showEditProfileForm = async (req, res, next) => {
       'SELECT track_id, title, artist FROM music_tracks WHERE is_active = TRUE ORDER BY track_id ASC'
     );
 
-    res.render('profiles/edit', {
+    res.render('profile/edit', {
       title: 'Edit My Profile',
       profile,
       themes: themesResult.rows,
@@ -75,7 +76,7 @@ const processProfileUpdate = async (req, res) => {
     errors.array().forEach((errorItem) => {
       req.flash('error', errorItem.msg);
     });
-    return res.redirect('/profiles/edit');
+    return res.redirect('/profile/edit');
   }
 
   const currentUserId = req.session.user.userId;
@@ -93,11 +94,11 @@ const processProfileUpdate = async (req, res) => {
     });
 
     req.flash('success', 'Profile updated successfully.');
-    res.redirect(`/profiles/${req.session.user.username}`);
+    res.redirect(`/profile/${req.session.user.username}`);
   } catch (error) {
     console.log('Error updating profile: ', error);
     req.flash('error', 'Error updating profile.');
-    res.redirect('/profiles/edit');
+    res.redirect('/profile/edit');
   }
 };
 
@@ -108,23 +109,23 @@ const updateTopFriendSlot = async (req, res) => {
 
   if (!Number.isInteger(slotNumber) || slotNumber < 1 || slotNumber > 8) {
     req.flash('warning', 'Top Friend position must be between 1 and 8.');
-    return res.redirect('/profiles/edit');
+    return res.redirect('/profile/edit');
   }
 
   try {
     const targetFriend = await findUserByUsername(friendUsername);
     if (!targetFriend || targetFriend.user_id === currentUserId) {
       req.flash('warning', 'Invalid friend selection.');
-      return res.redirect('/profiles/edit');
+      return res.redirect('/profile/edit');
     }
 
     await setTopFriend(currentUserId, targetFriend.user_id, slotNumber);
     req.flash('success', `Updated Top Friend #${slotNumber}.`);
-    res.redirect('/profiles/edit');
+    res.redirect('/profile/edit');
   } catch (error) {
     console.log('Error updating Top Friend: ', error);
     req.flash('error', 'Error updating Top Friend slot.');
-    res.redirect('/profiles/edit');
+    res.redirect('/profile/edit');
   }
 };
 
@@ -135,11 +136,11 @@ const deleteTopFriendSlot = async (req, res) => {
   try {
     await removeTopFriend(currentUserId, friendId);
     req.flash('success', 'Removed friend from Top 8.');
-    res.redirect('/profiles/edit');
+    res.redirect('/profile/edit');
   } catch (error) {
     console.log('Error removing Top Friend: ', error);
     req.flash('error', 'Error removing Top Friend.');
-    res.redirect('/profiles/edit');
+    res.redirect('/profile/edit');
   }
 };
 
