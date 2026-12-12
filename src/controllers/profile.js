@@ -13,7 +13,7 @@ import { getWallPostsByProfileOwner } from '../models/profile_chat/chat.js';
 import { getAllActiveUsers, findUserByUsername } from '../models/user/user.js';
 import { requireAuth } from '../middleware/auth.js';
 import { validateProfileUpdate } from '../middleware/validation.js';
-
+import { getAvailableThemes, getAvailableTracks } from '../models/profile/profile.js';
 const router = express.Router();
 
 const showProfilePage = async (req, res, next) => {
@@ -48,19 +48,15 @@ const showEditProfileForm = async (req, res, next) => {
     const profile = await getProfileByUserId(currentUserId);
     const topFriends = await getTopFriends(currentUserId);
     const activeUsers = await getAllActiveUsers();
-    const themes = await getUserTheme(currentUserId);
-    const themesResult = await db.query(
-      'SELECT theme_id, name, description FROM profile_themes WHERE is_active = TRUE ORDER BY theme_id ASC'
-    );
-    const tracksResult = await db.query(
-      'SELECT track_id, title, artist FROM music_tracks WHERE is_active = TRUE ORDER BY track_id ASC'
-    );
-
+    const availableThemes = await getAvailableThemes();
+    const availableTracks = await getAvailableTracks();
+    console.log('Available Themes: ', availableThemes);
+    console.log('Active Users: ', activeUsers);
     res.render('profile/edit', {
       title: 'Edit My Profile',
       profile,
-      themes: themesResult.rows,
-      tracks: tracksResult.rows,
+      themes: availableThemes,
+      tracks: availableTracks,
       topFriends,
       activeUsers
     });

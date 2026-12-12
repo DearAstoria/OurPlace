@@ -18,21 +18,21 @@
 
     <label for="themeId">Profile Theme</label>
     <select id="themeId" name="themeId">
-      <% themes.forEach((theme) => { %>
-        <option value="<%= theme.theme_id %>" <%= profile.theme_id === theme.theme_id ? 'selected' : '' %>>
-          <%= theme.name %> - <%= theme.description %>
+      <% for (const [key, value] of Object.entries(themes)) { %>
+        <option value="<%= themes[key].theme_id %>" <%= profile.theme_id === themes[key].theme_id ? 'selected' : '' %>>
+          <%- themes[key].name %> - <%= themes[key].description %>
         </option>
-      <% }) %>
+      <% }; %>
     </select>
 
     <label for="trackId">Profile Song</label>
     <select id="trackId" name="trackId">
       <option value="">-- No Song --</option>
-      <% tracks.forEach((track) => { %>
-        <option value="<%= track.track_id %>" <%= profile.track_id === track.track_id ? 'selected' : '' %>>
-          <%= track.title %> (<%= track.artist %>)
+      <% for (const [key, value] of Object.entries(tracks)) { %>
+        <option value="<%= tracks[key].track_id %>" <%= profile.track_id === tracks[key].track_id ? 'selected' : '' %>>
+          <%= tracks[key].title %> (<%= tracks[key].artist %>)
         </option>
-      <% }) %>
+      <% }; %>
     </select>
 
     <label for="bio">About Me</label>
@@ -51,7 +51,7 @@
     <label for="friendUsername">Select Friend:</label>
     <select id="friendUsername" name="friendUsername" required>
       <% activeUsers.forEach((member) => { %>
-        <% if (member.user_id !== currentUser.userId) { %>
+        <% if (member.user_id !== user.userId) { %>
           <option value="<%= member.username %>"><%= member.display_name %> (@<%= member.username %>)</option>
         <% } %>
       <% }) %>

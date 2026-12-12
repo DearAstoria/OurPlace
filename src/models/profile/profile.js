@@ -26,6 +26,18 @@ export const getProfileByUsername = async (username) => {
   return rows[0] || null;
 };
 
+const getAvailableThemes = async () => {
+  const { rows } = await db.query('SELECT theme_id, name, description FROM profile_themes WHERE is_active = TRUE ORDER BY theme_id ASC');
+  return rows || null;
+};
+
+const getAvailableTracks = async () => {
+  const { rows } = await db.query(
+      'SELECT track_id, title, artist FROM music_tracks WHERE is_active = TRUE ORDER BY track_id ASC'
+    );
+  return rows || null;
+}
+
 export const getProfileByUserId = async (userId) => {
 const query = `
     SELECT prof.*,
@@ -103,3 +115,5 @@ export const removeTopFriend = async (userId, friendId) => {
   `;
   await db.query(query, [userId, friendId]);
 };
+
+export { getAvailableThemes, getAvailableTracks };
