@@ -21,7 +21,7 @@ router.get('/', async (req, res, next) => {
 
 router.use('/register', registerRoutes);
 router.use('/login', loginRoutes);
-router.use('/profiles', profileRoutes);
+router.use('/profile', profileRoutes);
 router.use('/posts', profile_postRoutes);
 
 export default router;

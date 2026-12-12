@@ -3,7 +3,7 @@
 <section class="profile-box">
   <h1>Edit Your Profile</h1>
 
-  <form action="/profiles/edit" method="POST" class="stacked-form">
+  <form action="/profile/edit" method="POST" class="stacked-form">
     <label for="displayName">Display Name</label>
     <input type="text" id="displayName" name="displayName" value="<%= profile.display_name %>" required>
 
@@ -14,7 +14,14 @@
     <input type="text" id="mood" name="mood" value="<%= profile.mood %>">
 
     <label for="photoUrl"> Profile Picture URL</label>
-    <input type="url" id="photoUrl" name="photoUrl" value="<%= profile.photo_url %>">
+    <input type="text" id="photoUrl" name="photoUrl"
+     value="<%= profile.photo_url %>"
+       pattern="^(https?:\/\/[\w.-]+\.[a-zA-Z]{2,}(\/[^\s]*)?|\/[^\s]*)$">
+         <!-- Using type text here ^^
+          because if use url then the user can't enter
+          relative paths which I guess would be the case
+          in production if it was being hosted somewhere
+          but we're in development. -->
 
     <label for="themeId">Profile Theme</label>
     <select id="themeId" name="themeId">
@@ -64,7 +71,7 @@
     <% topFriends.forEach((friend) => { %>
       <li>
         #<%= friend.position %>: <strong><%= friend.display_name %></strong> (@<%= friend.username %>)
-        <form action="/profiles/top-friends/<%= friend.user_id %>/delete" method="POST" class="inline-form">
+        <form action="/profile/top-friends/<%= friend.user_id %>/delete" method="POST" class="inline-form">
           <button type="submit" class="btn-danger">Remove</button>
         </form>
       </li>

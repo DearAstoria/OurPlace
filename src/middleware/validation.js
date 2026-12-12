@@ -59,9 +59,9 @@ const validateProfileUpdate = [
   body('photoUrl')
     .optional({ checkFalsy: true })
     .trim()
-    .isURL({ protocols: ['http', 'https'], require_protocol: true })
-    .withMessage('Photo URL must be a valid http or https link.')
-];
+    .matches(/^(https?:\/\/[\w.-]+\.[a-zA-Z]{2,}(\/[^\s]*)?|[\w.-]+(\/[\w.-]+)*\.(jpe?g|png|gif|webp|avif|svg))$/i)
+    .withMessage('Photo URL must be a valid http/https link or an image path (.jpg, .png, .gif, .webp, .avif, .svg).')  
+  ];
 
 const validateWallPost = [
   body('content')

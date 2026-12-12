@@ -88,6 +88,7 @@ const processProfileUpdate = async (req, res) => {
       themeId: themeId ? Number(themeId) : null,
       trackId: trackId ? Number(trackId) : null
     });
+    console.log('After calling updateProfile.');
 
     req.flash('success', 'Profile updated successfully.');
     res.redirect(`/profile/${req.session.user.username}`);
