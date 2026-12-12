@@ -42,7 +42,7 @@
             <div class="friend-tile">
               <span class="slot-number">#<%= friend.position %></span>
               <a href="/profiles/<%= friend.username %>">
-                <img src="<%= friend.photo_url %>" alt="<%= friend.display_name %>">
+                <img src="<%= '/' + friend.photo_url %>" alt="<%= friend.display_name %>">
                 <span><%= friend.display_name %></span>
               </a>
             </div>
@@ -67,8 +67,9 @@
         <% wallPosts.forEach((post) => { %>
           <article class="wall-post">
             <div class="post-author">
+              <%- console.log('post: ',post) %>
               <a href="/profiles/<%= post.author_username %>">
-                <img src="<%= post.author_photo %>" alt="<%= post.author_display_name %>">
+                <img src="/<%- post.author_photo %>" alt="<%= post.author_display_name %>">
                 <strong><%= post.author_display_name %></strong>
               </a>
               <small><%= new Date(post.created_at).toLocaleString() %></small>
