@@ -43,7 +43,7 @@
       <article class="wall-post" style="flex-direction: column;">
         <div>
           <strong>#<%= requestItem.request_id %>: <%= requestItem.subject %></strong>
-          — from <a href="/profiles/<%= requestItem.submitter_username %>">@<%= requestItem.submitter_username %></a>
+          — from <a href="/profile/<%= requestItem.submitter_username %>">@<%= requestItem.submitter_username %></a>
           [Type: <%= requestItem.request_type %> | Stage: <strong><%= requestItem.status.toUpperCase() %></strong>]
         </div>
         <p><%= requestItem.details %></p>
@@ -57,7 +57,7 @@
           <% }) %>
         </ul>
 
-        <form action="/workflows/<%= requestItem.request_id %>/status" method="POST" class="stacked-form">
+        <form action="/workflow/<%= requestItem.request_id %>/status" method="POST" class="stacked-form">
           <label for="newStatus-<%= requestItem.request_id %>">Advance Stage:</label>
           <select id="newStatus-<%= requestItem.request_id %>" name="newStatus" required>
             <option value="submitted" <%= requestItem.status === 'submitted' ? 'selected' : '' %>>Submitted</option>
@@ -82,7 +82,7 @@
     <article class="wall-post" style="justify-content: space-between;">
       <div>
         <strong>@<%= postItem.author_username %></strong> on
-        <a href="/profiles/<%= postItem.profile_owner_username %>">@<%= postItem.profile_owner_username %></a>'s wall:
+        <a href="/profile/<%= postItem.profile_owner_username %>">@<%= postItem.profile_owner_username %></a>'s wall:
         <% if (postItem.is_flagged) { %>
           <span class="error-list">[FLAGGED]</span>
         <% } %>
@@ -117,7 +117,7 @@
       <tbody>
         <% allUsers.forEach((memberItem) => { %>
           <tr>
-            <td><a href="/profiles/<%= memberItem.username %>"><%= memberItem.username %></a></td>
+            <td><a href="/profile/<%= memberItem.username %>"><%= memberItem.username %></a></td>
             <td><%= memberItem.email %></td>
             <td><%= memberItem.role %></td>
             <td><%= memberItem.is_banned ? 'Banned' : 'Active' %></td>

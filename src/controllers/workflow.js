@@ -78,7 +78,7 @@ const processWorkflowStageUpdate = async (req, res) => {
     });
     return res.redirect('/admin');
   }
-
+  console.log('After validation results in processWorkflowStageUpdate');
   const requestId = Number(req.params.requestId);
   const staffUserId = req.session.user.userId;
   const { newStatus, staffNote } = req.body;
@@ -91,11 +91,13 @@ const processWorkflowStageUpdate = async (req, res) => {
       staffNote
     });
 
+    console.log('After calling advanceWorkflowStage in processWorkflowStageUpdate');
+
     if (!updatedRequest) {
       req.flash('warning', 'Workflow request not found.');
       return res.redirect('/admin');
     }
-
+    console.log('before redirecting to admin on workflows')
     req.flash('success', `Request #${requestId} updated to "${newStatus}".`);
     res.redirect('/admin');
   } catch (error) {
