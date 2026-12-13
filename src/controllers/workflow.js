@@ -29,7 +29,7 @@ const showUserWorkflowPage = async (req, res, next) => {
       historyByRequest[entry.request_id].push(entry);
     });
 
-    res.render('workflows/index', {
+    res.render('workflow/index', {
       title: 'Artist Verification & Support Center',
       requests,
       historyByRequest
@@ -46,7 +46,7 @@ const submitWorkflowRequest = async (req, res) => {
     errors.array().forEach((errorItem) => {
       req.flash('error', errorItem.msg);
     });
-    return res.redirect('/workflows');
+    return res.redirect('/workflow');
   }
 
   const currentUserId = req.session.user.userId;
@@ -61,11 +61,11 @@ const submitWorkflowRequest = async (req, res) => {
     });
 
     req.flash('success', 'Request submitted! You can track its stage history below.');
-    res.redirect('/workflows');
+    res.redirect('/workflow');
   } catch (error) {
     console.log('Error submitting workflow request: ', error);
     req.flash('error', 'Unable to submit request. Please try again.');
-    res.redirect('/workflows');
+    res.redirect('/workflow');
   }
 };
 
