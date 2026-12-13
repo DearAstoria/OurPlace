@@ -5,7 +5,6 @@ import { seedDatabase, testConnection } from './src/models/sql/runSeed.js';
 import { addLocalVariables } from './src/middleware/globals.js';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
-import pool from './src/models/config/db.js';
 import flash from './src/middleware/flash.js';
 import routes from './src/controllers/routes.js';
 
@@ -29,6 +28,9 @@ app.set('views', path.join(__dirname, 'src/views'));
  */
 // Initiating session store with PostgreSQL
 const pgSession = connectPgSimple(session);
+
+// So express will trust Render
+app.set('trust proxy', 1)
 
 // Configuring session middleware
 app.use(session({
