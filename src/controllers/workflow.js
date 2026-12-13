@@ -29,7 +29,7 @@ const showUserWorkflowPage = async (req, res, next) => {
       historyByRequest[entry.request_id].push(entry);
     });
 
-    res.render('workflow/index', {
+    res.render('workflows/index', {
       title: 'Artist Verification & Support Center',
       requests,
       historyByRequest
