@@ -7,7 +7,7 @@ import profile_postRoutes from './profile_post.js';
 import { logout } from './login.js';
 import { requireAuth } from '../middleware/auth.js';
 import adminRoutes from './admin.js';
-// import workflowRouter from './workflow.js';
+import workflowRoutes from './workflow.js';
 
 const router = express.Router();
 
@@ -31,6 +31,6 @@ router.use('/login', loginRoutes);
 router.use('/profile', profileRoutes);
 router.use('/posts', profile_postRoutes);
 router.use('/admin', adminRoutes);
-// router.use('/workflow', workflowRouter);
+router.use('/workflow', workflowRoutes);
 
 export default router;

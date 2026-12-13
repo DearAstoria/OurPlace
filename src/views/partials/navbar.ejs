@@ -6,7 +6,7 @@
       <% if (isLoggedIn) { %>
         <a href="/profile/<%- user.username %>">My Profile</a>
         <a href="/profile/edit">Edit Profile</a>
-        <a href="/workflows">Verification & Support</a>
+        <a href="/workflow">Verification & Support</a>
         <% if (user.role === 'admin' || user.role === 'moderator') { %>
           <a href="/admin">Dashboard</a>
         <% } %>
