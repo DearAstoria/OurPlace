@@ -225,15 +225,15 @@ const removeTrack = async (req, res) => {
 
 // Shared Staff & Admin Routes
 router.get('/', requireRole(new Set(['moderator', 'admin'])), showAdminDashboard);
-router.post('/posts/:postId/flag', requireRole('moderator', 'admin'), togglePostFlagStatus);
+router.post('/posts/:postId/flag', requireRole(new Set(['moderator', 'admin'])), togglePostFlagStatus);
 
 // Admin-Only Routes
-router.post('/users/:userId/role', requireRole('admin'), changeUserRole);
-router.post('/users/:userId/ban', requireRole('admin'), toggleBanUser);
-router.post('/themes', requireRole('admin'), validateThemeCreation, addNewTheme);
-router.post('/themes/:themeId/toggle', requireRole('admin'), switchThemeStatus);
-router.post('/themes/:themeId/delete', requireRole('admin'), removeTheme);
-router.post('/tracks', requireRole('admin'), validateTrackCreation, addNewTrack);
-router.post('/tracks/:trackId/delete', requireRole('admin'), removeTrack);
+router.post('/users/:userId/role', requireRole(new Set(['admin'])), changeUserRole);
+router.post('/users/:userId/ban', requireRole(new Set(['admin'])), toggleBanUser);
+router.post('/themes', requireRole(new Set(['admin'])), validateThemeCreation, addNewTheme);
+router.post('/themes/:themeId/toggle', requireRole(new Set(['admin'])), switchThemeStatus);
+router.post('/themes/:themeId/delete', requireRole(new Set(['admin'])), removeTheme);
+router.post('/tracks', requireRole(new Set(['admin'])), validateTrackCreation, addNewTrack);
+router.post('/tracks/:trackId/delete', requireRole(new Set(['admin'])), removeTrack);
 
 export default router;

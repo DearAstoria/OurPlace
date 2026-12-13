@@ -109,7 +109,7 @@ router.get('/', requireAuth, showUserWorkflowPage);
 router.post('/', requireAuth, validateWorkflowSubmission, submitWorkflowRequest);
 router.post(
   '/:requestId/status',
-  requireRole('moderator', 'admin'),
+  requireRole(new Set(['moderator', 'admin'])),
   validateWorkflowStageUpdate,
   processWorkflowStageUpdate
 );

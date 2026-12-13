@@ -36,7 +36,7 @@ const requireGuest = (req, res, next) => {
  * Middleware factory to require specific role for route access
  * Returns middleware that checks if user has the required role
  * 
- * @param {set} roleName - The role name required (e.g., 'admin', 'user')
+ * @param {Set<string>} roleName - The role name required (e.g., 'admin', 'user')
  * @returns {Function} Express middleware function
  */
 const requireRole = (roleName) => {
