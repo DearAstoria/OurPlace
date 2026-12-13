@@ -1,6 +1,6 @@
-export const requireAuth = (req, res, next) => {
+const requireAuth = (req, res, next) => {
   if (!req.session || !req.session.user) {
-    return res.redirect('/auth/login');
+    return res.redirect('/login');
   }
   next();
 };
@@ -36,7 +36,7 @@ const requireGuest = (req, res, next) => {
  * Middleware factory to require specific role for route access
  * Returns middleware that checks if user has the required role
  * 
- * @param {string} roleName - The role name required (e.g., 'admin', 'user')
+ * @param {set} roleName - The role name required (e.g., 'admin', 'user')
  * @returns {Function} Express middleware function
  */
 const requireRole = (roleName) => {
@@ -48,14 +48,13 @@ const requireRole = (roleName) => {
         }
 
         // Check if user's role matches the required role
-        if (req.session.user.roleName !== roleName) {
+        if (!(roleName.has(req.session.user.role))) {
             req.flash('error', 'You do not have permission to access this page.');
             return res.redirect('/');
         }
-
         // User has required role, continue
         next();
     };
 };
 
-export { requireLogin, requireGuest, requireRole };
+export { requireLogin, requireGuest, requireRole, requireAuth };

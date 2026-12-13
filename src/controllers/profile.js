@@ -141,6 +141,7 @@ const deleteTopFriendSlot = async (req, res) => {
   }
 };
 
+
 router.get('/edit', requireAuth, showEditProfileForm);
 router.post('/edit', requireAuth, validateProfileUpdate, processProfileUpdate);
 router.post('/top-friends', requireAuth, updateTopFriendSlot);

@@ -20,7 +20,7 @@ const addProfilePost = async (req, res) => {
     errors.array().forEach((errorItem) => {
       req.flash('error', errorItem.msg);
     });
-    return res.redirect(`/profiles/${username}`);
+    return res.redirect(`/profile/${username}`);
   }
 
   try {
@@ -37,11 +37,11 @@ const addProfilePost = async (req, res) => {
     });
 
     req.flash('success', 'Comment posted.');
-    res.redirect(`/profiles/${username}`);
+    res.redirect(`/profile/${username}`);
   } catch (error) {
     console.log('Error posting comment: ', error);
     req.flash('error', 'Error posting comment.');
-    res.redirect(`/profiles/${username}`);
+    res.redirect(`/profile/${username}`);
   }
 };
 
@@ -61,17 +61,17 @@ const editProfilePost = async (req, res) => {
       errors.array().forEach((errorItem) => {
         req.flash('error', errorItem.msg);
       });
-      return res.redirect(`/profiles/${existingPost.profile_owner_username}`);
+      return res.redirect(`/profile/${existingPost.profile_owner_username}`);
     }
 
     if (existingPost.author_id !== currentUserId) {
       req.flash('warning', 'You can only edit your own comments.');
-      return res.redirect(`/profiles/${existingPost.profile_owner_username}`);
+      return res.redirect(`/profile/${existingPost.profile_owner_username}`);
     }
 
     await updateWallPost(postId, currentUserId, req.body.content);
     req.flash('success', 'Comment updated.');
-    res.redirect(`/profiles/${existingPost.profile_owner_username}`);
+    res.redirect(`/profile/${existingPost.profile_owner_username}`);
   } catch (error) {
     console.log('Error updating comment: ', error);
     req.flash('error', 'Error updating comment.');
@@ -96,12 +96,12 @@ const removeWallPost = async (req, res) => {
 
     if (!isAuthor && !isProfileOwner && !isStaff) {
       req.flash('warning', 'You do not have permission to delete this comment.');
-      return res.redirect(`/profiles/${existingPost.profile_owner_username}`);
+      return res.redirect(`/profile/${existingPost.profile_owner_username}`);
     }
 
     await deleteWallPost(postId);
     req.flash('success', 'Comment deleted.');
-    res.redirect(`/profiles/${existingPost.profile_owner_username}`);
+    res.redirect(`/profile/${existingPost.profile_owner_username}`);
   } catch (error) {
     console.log('Error deleting comment: ', error);
     req.flash('error', 'Error deleting comment.');

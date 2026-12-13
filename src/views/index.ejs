@@ -16,7 +16,7 @@
   <div class="member-grid">
     <% members.forEach((member) => { %>
       <div class="member-card">
-        <a href="/profiles/<%= member.username %>">
+        <a href="/profile/<%= member.username %>">
           <img src="<%= member.photo_url %>" alt="<%= member.display_name %>">
           <strong><%= member.display_name %></strong>
         </a>

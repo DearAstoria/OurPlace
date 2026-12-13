@@ -71,5 +71,71 @@ const validateWallPost = [
     .escape()
 ];
 
+const validateWorkflowSubmission = [
+  body('requestType')
+    .isIn(['artist_verification', 'support_ticket'])
+    .withMessage('Please choose a valid request type.'),
+  body('subject')
+    .trim()
+    .isLength({ min: 3, max: 150 })
+    .withMessage('Subject must be between 3 and 150 characters.')
+    .escape(),
+  body('details')
+    .trim()
+    .isLength({ min: 10, max: 2000 })
+    .withMessage('Details must be between 10 and 2000 characters.')
+    .escape()
+];
+
+const validateWorkflowStageUpdate = [
+  body('newStatus')
+    .isIn(['submitted', 'under_review', 'resolved', 'rejected'])
+    .withMessage('Invalid workflow status.'),
+  body('staffNote')
+    .trim()
+    .isLength({ min: 1, max: 1000 })
+    .withMessage('Please include a staff response note.')
+    .escape()
+];
+
+const validateThemeCreation = [
+  body('name')
+    .trim()
+    .isLength({ min: 2, max: 80 })
+    .withMessage('Theme name must be between 2 and 80 characters.')
+    .escape(),
+  body('cssClass')
+    .trim()
+    .matches(/^[a-z0-9-]+$/)
+    .withMessage('CSS class must contain only lowercase letters, numbers, and hyphens.'),
+  body('description')
+    .trim()
+    .isLength({ max: 500 })
+    .escape()
+];
+
+const validateTrackCreation = [
+  body('title')
+    .trim()
+    .isLength({ min: 1, max: 120 })
+    .withMessage('Track title is required.')
+    .escape(),
+  body('artist')
+    .trim()
+    .isLength({ min: 1, max: 120 })
+    .withMessage('Artist name is required.')
+    .escape(),
+  body('genre')
+    .trim()
+    .isLength({ max: 60 })
+    .escape(),
+  body('audioUrl')
+    .trim()
+    .notEmpty()
+    .withMessage('Audio URL or path is required.')
+];
+
 export { validateRegistration, validateLogin,
-         validateProfileUpdate, validateWallPost };
+         validateProfileUpdate, validateWallPost,
+         validateWorkflowSubmission, validateWorkflowStageUpdate,
+         validateThemeCreation, validateTrackCreation };

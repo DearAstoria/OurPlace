@@ -2,7 +2,7 @@ import express from 'express';
 import { validationResult } from 'express-validator';
 import bcrypt from 'bcrypt';
 import { findUserByEmail } from '../models/user/user.js';
-import { requireAuth, requireGuest } from '../middleware/auth.js';
+import { requireGuest } from '../middleware/auth.js';
 import {
   validateLogin
 } from '../middleware/validation.js';
@@ -56,7 +56,7 @@ const loginUser = async (req, res) => {
         };
 
         req.flash('success', `Welcome back, ${foundUser.username}!`);
-        res.redirect(`/profiles/${foundUser.username}`);
+        res.redirect(`/profile/${foundUser.username}`);
 
     } catch (error) {
         console.log('Error logging in user: ', error);
@@ -71,37 +71,30 @@ const loginUser = async (req, res) => {
  * NOTE: connect.sid is the default session cookie name since we did not
  * specify a custom name when creating the session in server.js.
  */
-const logoutUser = (req, res) => {
-    // First, check if there is a session object on the request
-    if (!req.session) {
-        // If no session exists, there's nothing to destroy,
-        // so we just redirect the user back to the home page
-        return res.redirect('/');
-    }
-    // Call destroy() to remove this session from the store (PostgreSQL in our case)
-    req.session.destroy((destroyError) => {
-        if (destroyError) {
-            // If something goes wrong while removing the session from the database:
-            console.error('Error destroying session:', destroyError);
-            /**
-             * Clear the session cookie from the browser anyway, so the client
-             * does not keep sending an invalid session ID.
-             */
-            res.clearCookie('connect.sid');
-            /** 
-             * Normally we would respond with a 500 error since logout did not fully succeed.
-             * Example: return res.status(500).send('Error logging out');
-             * 
-             * Since this is a practice site, we will redirect to the home page anyway.
-             */
-            return res.redirect('/');
-        }
-        // If session destruction succeeded, clear the session cookie from the browser
+const logout = async (req, res) => {
+  // #1 Check for session in the request
+  if (!req.session) {
+    req.flash('error', 'You aren\'t logged in.');
+    return res.redirect('/')
+  }
+  // #2 Destroy the session in storage
+  req.session.destroy( (destroyError) => {
+      if(destroyError){
+        console.error('Error destroying session:', destroyError);
+        req.flash('error', 'Error logging out. Please try again.');
+        /**
+        * Clearing the session cookie from the browser anyway, so the client
+        * does not keep sending an invalid session ID.
+        */
         res.clearCookie('connect.sid');
-        // Redirect the user to the home page
-        res.redirect('/');
-    });
-};
+        /** Might want toreturn res.status(500).send('Error logging out'); */
+        /* Instead of redirecting. */
+        return res.redirect('/');
+      }
+      res.clearCookie('connect.sid');
+      res.redirect('/');
+  })
+}
 
 router.get('/', requireGuest, showLoginForm);
 router.post(
@@ -109,6 +102,6 @@ router.post(
   validateLogin,
   loginUser
 );
-router.post('/logout', requireAuth, logoutUser);
 
+export { logout };
 export default router;

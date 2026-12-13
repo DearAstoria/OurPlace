@@ -4,8 +4,12 @@
     <nav class="main-nav">
       <a href="/">Home / Browse</a>
       <% if (isLoggedIn) { %>
-        <a href="/profiles/<%- user.username %>">My Profile</a>
-        <a href="/profiles/edit">Edit Profile</a>
+        <a href="/profile/<%- user.username %>">My Profile</a>
+        <a href="/profile/edit">Edit Profile</a>
+        <a href="/workflows">Verification & Support</a>
+        <% if (user.role === 'admin' || user.role === 'moderator') { %>
+          <a href="/admin">Dashboard</a>
+        <% } %>
         <form action="/logout" method="POST" class="inline-form">
           <button type="submit" class="link-button">Log Out (<%= user.username %>)</button>
         </form>

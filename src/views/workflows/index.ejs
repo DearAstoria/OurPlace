@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<section class="profile-box">
+  <div class="box-header">Submit Artist Verification or Support Request</div>
+  <form action="/workflows" method="POST" class="stacked-form">
+    <label for="requestType">Request Type</label>
+    <select id="requestType" name="requestType" required>
+      <option value="artist_verification">Official Artist / Band Verification</option>
+      <option value="support_ticket">Account / Technical Support Ticket</option>
+    </select>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="e.g., Verify my synthwave band profile" required>
+
+    <label for="details">Details & Links</label>
+    <textarea id="details" name="details" rows="4" placeholder="Provide details, demo links, or issue steps..." required></textarea>
+
+    <button type="submit" class="btn-primary">Submit Request</button>
+  </form>
+</section>
+
+<section class="profile-box">
+  <div class="box-header">My Submissions & Stage History (<%= requests.length %>)</div>
+
+  <% if (requests.length === 0) { %>
+    <p>You have not submitted any verification or support requests yet.</p>
+  <% } else { %>
+    <% requests.forEach((requestItem) => { %>
+      <article class="wall-post" style="flex-direction: column;">
+        <div>
+          <strong>#<%= requestItem.request_id %> — <%= requestItem.subject %></strong>
+          <span class="badge-artist"><%= requestItem.request_type.replace('_', ' ') %></span>
+          <span>| Current Stage: <strong><%= requestItem.status.toUpperCase() %></strong></span>
+        </div>
+        <p><%= requestItem.details %></p>
+
+        <div class="workflow-timeline">
+          <strong>Audit History:</strong>
+          <ul>
+            <% (historyByRequest[requestItem.request_id] || []).forEach((historyEntry) => { %>
+              <li>
+                <em><%= new Date(historyEntry.changed_at).toLocaleString() %></em> —
+                <strong><%= historyEntry.new_status.toUpperCase() %></strong>
+                <% if (historyEntry.changed_by_username) { %>
+                  (by @<%= historyEntry.changed_by_username %>)
+                <% } %>
+                : <%= historyEntry.staff_note %>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </article>
+    <% }) %>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
